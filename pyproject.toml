@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcap-detective"
+description = "Reads a network recording and says what looks like an attack, mapped to MITRE ATT&CK"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hosam Dyab" }]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+pcap-detective = "pcap_detective.cli:main"
+
+[tool.setuptools]
+packages = ["pcap_detective"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pcap_detective.__version__" }
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
